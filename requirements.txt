@@ -1,0 +1,4 @@
+django-browser-reload
+Django
+djangorestframework
+psycopg2-binary

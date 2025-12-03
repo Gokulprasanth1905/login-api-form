@@ -1,0 +1,272 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Poppins, sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-y: auto;   /* Allow scroll if content large */
+    padding: 30px 0;    /* Prevent top-cut */
+}
+
+/* Background Image */
+.bg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: url('/static/bg.jpg') center/cover no-repeat;
+    filter: brightness(60%);
+    z-index: -2;
+}
+
+/* Blur Glass Login Card */
+.login-card {
+    width: 380px;
+    padding: 35px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(18px);
+    color: #fff;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.4);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.login-card h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* Scrollbar Style */
+.login-card::-webkit-scrollbar {
+    width: 6px;                /* Super thin scrollbar */
+}
+
+.login-card::-webkit-scrollbar-track {
+    background: rgba(255,255,255,0.05);   /* Transparent track */
+    border-radius: 10px;
+}
+
+.login-card::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.35);   /* Soft white blur effect */
+    border-radius: 10px;
+    backdrop-filter: blur(4px);
+}
+
+.login-card::-webkit-scrollbar-thumb:hover {
+    background: rgba(255,255,255,0.55);  /* Hover glow */
+}
+
+
+/* Input fields */
+.input-group {
+    margin: 18px 0;
+}
+
+.input-group label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 6px;
+    opacity: 0.9;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px 0;
+    background: rgba(255,255,255,0);
+    border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.4);
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+    backdrop-filter: none;
+    box-shadow: none !important;
+}
+
+
+.input-group input:focus {
+    border-bottom: 1px solid white;
+}
+
+/* Options (checkbox + forgot password) */
+.options {
+    display: flex;
+    justify-content: space-between;
+    margin: 15px 0;
+    font-size: 13px;
+}
+
+.options a {
+    color: #fff;
+    text-decoration: none;
+}
+
+/* Button */
+.btn {
+    width: 100%;
+    padding: 12px;
+    background: #ffffffcc;
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.3s ease;
+}
+
+.btn:hover {
+    background: white;
+}
+
+/* Register link */
+.register {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.register a {
+    color: #fff;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.register a:hover {
+    color : black;
+}
+
+/* Popups */
+.error, .success {
+    padding: 10px;
+    margin-top: 15px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 14px;
+}
+.error { background: #ff4d4d70; }
+.success { background: #29ff7a70; }
+
+/* Animations */
+.animate-fade {
+    animation: fade 0.6s ease;
+}
+@keyframes fade {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-shake {
+    animation: shake 0.4s;
+}
+@keyframes shake {
+    0% { transform: translateX(0); }
+    33% { transform: translateX(-5px); }
+    66% { transform: translateX(5px); }
+    100% { transform: translateX(0); }
+}
+
+.animate-pop {
+    animation: pop 0.5s ease;
+}
+@keyframes pop {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+
+.msg {
+    margin-top: 12px;
+}
+
+.error-popup, .success-popup {
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.error-popup {
+    background: #20322d;
+    color: white;
+}
+
+.success-popup {
+    background: #20322d;
+    color: white;
+}
+
+.animate-pop {
+    animation: pop 0.35s ease;
+}
+
+@keyframes pop {
+    from { transform: scale(0.8); opacity:0; }
+    to { transform: scale(1); opacity:1; }
+}
+
+.animate-shake {
+    animation: shake 0.35s ease;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    50% { transform: translateX(5px); }
+    75% { transform: translateX(-5px); }
+    100% { transform: translateX(0); }
+}
+
+/* Modal background */
+.modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(6px);
+    z-index: 9999;   /* VERY IMPORTANT */
+}
+
+
+.hidden {
+    display: none;
+}
+
+.modal-box {
+    width: 350px;
+    padding: 25px;
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(15px);
+    border-radius: 15px;
+    color: white;
+    text-align: center;
+}
+
+.close-btn {
+    margin-top: 10px;
+    width: 100%;
+    padding: 10px;
+    background: #333;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#fp_msg {
+    margin-top: 12px;
+}

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login</title>
+    <link rel="stylesheet" href="/static/style.css?v={{ cache_bust }}">
+</head>
+<body>
+
+<div class="bg"></div>
+
+<div id="loginCard" class="login-card animate-fade">
+    <h2>Login</h2>
+
+    <form id="loginForm">
+        {% csrf_token%}
+
+        <div class="input-group">
+            <label>Enter your Username</label>
+            <input type="text" name="username" required autocomplete="off">
+        </div>
+
+        <div class="input-group">
+            <label>Enter your password</label>
+            <input type="password" name="password" required autocomplete="off">
+        </div>
+
+        <div class="options">
+            <label><input type="checkbox" name="remember"> Remember me</label>
+            <a href="#" id="forgotLink">Forgot password?</a>
+        </div>
+
+        <button class="btn">Log In</button>
+
+        <p class="register">
+            Don’t have an account?
+            <a href="/register/">Register</a>
+        </p>
+
+        <div id="msg"></div>
+    </form>
+    </div>
+    <!-- Forgot Password Modal -->
+    <div id="forgotModal" class="modal hidden">
+        <div class="modal-box">
+            <h3>Reset Password</h3>
+
+            <div class="input-group">
+                <label>Enter Username or Email</label>
+                <input type="text" id="fp_user">
+            </div>
+
+            <div class="input-group">
+                <label>New Password</label>
+                <input type="password" id="fp_pass1">
+            </div>
+
+            <div class="input-group">
+                <label>Repeat Password</label>
+                <input type="password" id="fp_pass2">
+            </div>
+
+            <button id="fp_submit" class="btn">Update Password</button>
+            <button id="fp_close" class="close-btn">Close</button>
+
+            <div id="fp_msg"></div>
+        </div>
+
+</div>
+
+
+<script>
+// Read cookie value by name
+    function getCookie(name) {
+        let match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+        if (match) return match[2];
+        return "";
+    }
+
+    // Auto fill on page load
+    window.onload = () => {
+        let savedUser = getCookie("username");
+        let savedPass = getCookie("password");
+
+        if (savedUser) document.querySelector("input[name='username']").value = savedUser;
+        if (savedPass) document.querySelector("input[name='password']").value = savedPass;
+
+        if (savedUser || savedPass) {
+            document.querySelector("input[name='remember']").checked = true;
+        }
+    };
+document.getElementById("loginForm").addEventListener("submit", async (e)=> {
+    e.preventDefault();
+
+    let data = {
+        username: e.target.username.value.trim(),
+        password: e.target.password.value.trim(),
+    };
+
+    let res = await fetch('/api/login/', {
+        method: "POST",
+        headers: { "Content-Type":"application/json" },
+        body: JSON.stringify(data)
+    });
+
+    let result = await res.json();
+
+    if (result.status === true) {
+
+        if (e.target.remember.checked) {   // <-- works ONLY if name="remember"
+            document.cookie = `username=${data.username}; max-age=${7*24*60*60}; path=/`;
+            document.cookie = `password=${data.password}; max-age=${7*24*60*60}; path=/`;
+        }
+
+        document.getElementById("msg").innerHTML =
+            "<div class='success-popup animate-pop'>Login Successful!</div>";
+
+        setTimeout(()=>{
+            window.location.href = "/home/";
+        }, 800);
+    }
+    else {
+        document.getElementById("msg").innerHTML =
+            "<div class='error-popup animate-shake'>Invalid Username or Password</div>";
+    }
+
+});
+
+
+
+<!--   Forgot password script -->
+    // open forgot modal
+document.getElementById("forgotLink").onclick = () => {
+    document.getElementById("forgotModal").classList.remove("hidden");
+    // HIDE LOGIN CARD
+    document.getElementById("loginCard").style.display = "none";
+};
+
+// close modal
+document.getElementById("fp_close").onclick = () => {
+    document.getElementById("forgotModal").classList.add("hidden");
+    // SHOW LOGIN CARD AGAIN
+    document.getElementById("loginCard").style.display = "block";
+};
+
+// submit forgot password
+
+document.getElementById("fp_submit").onclick = async () => {
+
+    let username_or_email = document.getElementById("fp_user").value.trim();
+    let p1 = document.getElementById("fp_pass1").value.trim();
+    let p2 = document.getElementById("fp_pass2").value.trim();
+
+    if (!username_or_email || !p1 || !p2) {
+        document.getElementById("fp_msg").innerHTML =
+            "<div class='error-popup animate-shake'>All fields are required</div>";
+        return;
+    }
+
+    if (p1 !== p2) {
+        document.getElementById("fp_msg").innerHTML =
+            "<div class='error-popup animate-shake'>Passwords do not match</div>";
+        return;
+    }
+
+    let data = {
+        "user_input": username_or_email,
+        "new_password": p1
+    };
+
+    let res = await fetch("/api/reset-password/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    });
+
+    let result = await res.json();
+
+    if (result.status) {
+        document.getElementById("fp_msg").innerHTML =
+            "<div class='success-popup animate-pop'>"+result.msg+"</div>";
+
+        setTimeout(()=>{
+            window.location.href = "/login/";
+        }, 1200);
+
+    } else {
+        document.getElementById("fp_msg").innerHTML =
+            "<div class='error-popup animate-shake'>"+result.msg+"</div>";
+    }
+};
+</script>
+
+
+</body>
+</html>

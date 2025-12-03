@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home - Kerala Tourism</title>
+    <link rel="stylesheet" href="/static/home.css?v={{ cache_bust }}">
+</head>
+<body>
+
+<div class="bg"></div>
+
+<!-- NAVBAR -->
+<nav class="nav">
+    <h2 class="logo">Kerala Tourism</h2>
+    <a href="/logout/" class="logout-floating">⎋</a>
+</nav>
+
+
+
+<!-- MAIN SECTION -->
+<div class="home-container animate-fade">
+
+    <!-- RIGHT SIDE HEADING -->
+    <div class="header-section">
+        <h1>Explore Kerala</h1>
+        <p class="sub">Places & Price Details</p>
+
+        <button class="add-btn" id="addOpenBtn">Add Place Details</button>
+    </div>
+
+    <!-- GLASS TABLE CARD -->
+    <div class="glass-card">
+        <table class="data-table" id="placeTable">
+            <thead>
+                <tr>
+                    <th>Place</th>
+                    <th>Package Days</th>
+                    <th>Price</th>
+                    <th>Per Person</th>
+                    <th>Incharge</th>
+                    <th>Contact</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- JS will inject rows here -->
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+
+<!-- ADD PLACE MODAL -->
+<div id="addModal" class="modal hidden">
+    <div class="modal-box">
+        <h2>Add Place Details</h2>
+
+        <div class="input-group">
+            <label>Place</label>
+            <input type="text" id="place" autocomplete="off">
+        </div>
+
+        <div class="input-group">
+            <label>Package Days</label>
+            <input type="number" id="days" autocomplete="off">
+        </div>
+
+        <div class="input-group">
+            <label>Price</label>
+            <input type="number" id="price" autocomplete="off">
+        </div>
+
+        <div class="input-group">
+            <label>Per Person</label>
+            <input type="number" id="per_person">
+        </div>
+
+        <div class="input-group">
+            <label>Incharge Name</label>
+            <input type="text" id="incharge" autocomplete="off">
+        </div>
+
+        <div class="input-group">
+            <label>Contact</label>
+            <input type="text" id="contact">
+        </div>
+
+        <button class="btn" id="addSubmit">Submit</button>
+        <button class="close-btn" id="addCloseBtn">Close</button>
+
+        <div id="msg"></div>
+    </div>
+</div>
+
+<!-- EDIT PLACE MODAL -->
+<div id="editModal" class="modal hidden">
+    <div class="modal-box">
+        <h2>Edit Place Details</h2>
+
+        <div class="input-group">
+            <label>Place</label>
+            <input type="text" id="edit_place">
+        </div>
+
+        <div class="input-group">
+            <label>Package Days</label>
+            <input type="number" id="edit_days">
+        </div>
+
+        <div class="input-group">
+            <label>Price</label>
+            <input type="number" id="edit_price">
+        </div>
+
+        <div class="input-group">
+            <label>Per Person</label>
+            <input type="number" id="edit_per_person">
+        </div>
+
+        <div class="input-group">
+            <label>Incharge Name</label>
+            <input type="text" id="edit_incharge">
+        </div>
+
+        <div class="input-group">
+            <label>Contact</label>
+            <input type="text" id="edit_contact">
+        </div>
+
+        <button class="btn" id="editSubmit">Update</button>
+        <button class="close-btn" onclick="document.getElementById('editModal').classList.add('hidden')">Close</button>
+    </div>
+</div>
+
+
+<!-- DELETE CONFIRM MODAL -->
+<div id="deleteModal" class="modal hidden">
+    <div class="modal-box">
+        <h3>Are you sure you want to delete?</h3>
+        <button class="btn" id="confirmDelete">Yes Delete</button>
+        <button class="close-btn" id="cancelDelete">Cancel</button>
+    </div>
+</div>
+
+
+<script src="/static/home.js?v={{ cache_bust }}"></script>
+
+</body>
+</html>

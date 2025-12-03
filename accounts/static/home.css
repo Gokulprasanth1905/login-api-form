@@ -1,0 +1,338 @@
+body {
+    margin: 0;
+    font-family: Poppins, sans-serif;
+    height: 100vh; /* Set height to full viewport */
+    overflow: hidden; /* Prevents whole page scrolling */
+}
+
+.bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: url('/static/kerala.jpg') center/cover no-repeat;
+    filter: brightness(60%);
+    z-index: -2;
+}
+
+/* NAVBAR */
+.nav {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    padding: 15px 25px 15px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(10px);
+    z-index: 20;
+}
+
+.logout-floating {
+    margin-right: 50px;
+}
+
+.nav a {
+    text-decoration: none;
+}
+
+.nav a:hover {
+    text-decoration: none;
+    background: red;
+}
+
+.logo {
+    color: white;
+    font-size: 22px;
+}
+
+
+/* MAIN CONTENT */
+.home-container {
+    padding: 120px 50px;
+    color: white;
+}
+
+.header-section {
+    margin-bottom: 25px;
+}
+
+.header-section h1 {
+    font-size: 45px;
+    margin-bottom: 0;
+}
+
+.sub {
+    opacity: .8;
+    margin: 5px 0 20px;
+}
+
+.add-btn {
+    padding: 10px 20px;
+    background: white;
+    color: black;
+    border-radius: 10px;
+    cursor: pointer;
+    border: none;
+}
+
+.add-btn:hover {
+    transform: scale(1.05);
+    background: rgba(255,255,255,0.2);
+    color: white;
+    transition: 0.2s;
+}
+
+
+/* TABLE GLASS (FINAL FIX: Calculates height dynamically to fit remaining space) */
+.glass-card {
+    background: rgba(255,255,255,0.12);
+    padding: 25px;
+    border-radius: 15px;
+    backdrop-filter: blur(15px);
+
+    /* Increased the offset to 250px to guarantee the last record is visible after scrolling */
+    max-height: calc(100vh - 335px);
+    overflow-y: auto; /* Ensures only the table scrolls */
+}
+
+.data-table {
+    width: 100%;
+    color: white;
+    border-collapse: collapse;
+}
+
+.data-table th,
+.data-table td {
+    text-align: center;
+    vertical-align: middle;
+    padding: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+/* MODALS */
+.modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(8px);
+    background: rgba(0,0,0,0.5);
+    z-index: 999;
+}
+.modal h3{
+    color: white;
+}
+.hidden {
+    display: none;
+}
+
+.modal-box {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.4);
+    padding: 25px;
+    width: 350px;
+    border-radius: 15px;
+}
+
+.input-group {
+    margin: 15px 0;
+}
+
+.input-group label {
+    color: white;
+    font-size: 14px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid white;
+    color: white;
+}
+
+.btn {
+    width: 100%;
+    padding: 12px;
+    background: white;
+    border: none;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+.close-btn {
+    width: 100%;
+    padding: 10px;
+    background: #333;
+    border-radius: 10px;
+    color: white;
+    margin-top: 10px;
+}
+
+/* Logout Button */
+
+.logout-floating {
+    background: rgba(0,0,0,0.45);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.3);
+
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 18px;
+    cursor: pointer;
+
+    backdrop-filter: blur(10px);
+    transition: .25s;
+}
+
+.logout-floating:hover {
+    transform: scale(1.12);
+    background: rgba(255,255,255,0.25);
+}
+
+
+/* ===========================================
+   🔥 RESPONSIVE DESIGN — MOBILE + TABLET
+   =========================================== */
+
+/* Small Mobile (up to 480px) */
+@media (max-width: 480px) {
+
+    .nav {
+        padding: 12px 18px;
+        justify-content: space-between;
+        gap: 0;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .logout-floating {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+    }
+
+    .home-container {
+        padding: 90px 20px;
+    }
+
+    .header-section h1 {
+        font-size: 28px;
+    }
+
+    .header-section p {
+        font-size: 14px;
+    }
+
+    .add-btn {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .glass-card {
+        padding: 12px;
+        /* Adjusted calculation for mobile padding */
+        max-height: calc(100vh - 200px);
+    }
+
+    .data-table th,
+    .data-table td {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    /* Table becomes scrollable horizontally */
+    .glass-card {
+        overflow-x: auto;
+    }
+
+    .modal-box {
+        width: 85%;
+        padding: 18px;
+    }
+
+    .input-group input {
+        font-size: 14px;
+    }
+}
+
+/* Medium Mobile (480px – 640px) */
+@media (max-width: 640px) {
+
+    .nav {
+        padding: 15px 25px;
+        justify-content: space-between;
+    }
+
+    .home-container {
+        padding: 100px 25px;
+    }
+
+    .header-section h1 {
+        font-size: 32px;
+    }
+
+    .data-table th,
+    .data-table td {
+        font-size: 13px;
+    }
+}
+
+/* Tablet View (641px – 900px) */
+@media (max-width: 900px) {
+
+    .nav {
+        padding: 18px 35px;
+        justify-content: space-between;
+    }
+
+    .home-container {
+        padding: 110px 40px;
+    }
+
+    .header-section h1 {
+        font-size: 38px;
+    }
+
+    .glass-card {
+        padding: 18px;
+    }
+
+    .data-table th,
+    .data-table td {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .modal-box {
+        width: 400px;
+    }
+}
+
+/* Large Desktop (1500px+) */
+@media (min-width: 1500px) {
+    .home-container {
+        padding: 150px 80px;
+    }
+
+    .header-section h1 {
+        font-size: 55px;
+    }
+
+    .data-table th,
+    .data-table td {
+        font-size: 18px;
+        padding: 18px;
+    }
+}

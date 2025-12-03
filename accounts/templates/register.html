@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+    <link rel="stylesheet" href="/static/style.css?v={{ cache_bust }}">
+</head>
+<body>
+
+<div class="bg"></div>
+
+<div class="login-card animate-fade">
+    <h2>Register</h2>
+
+    <form id="registerForm">
+
+        <div class="input-group"><label>First Name</label><input name="first_name" required autocomplete="off"></div>
+        <div class="input-group"><label>Last Name</label><input name="last_name" required autocomplete="off"></div>
+        <div class="input-group"><label>Username</label><input name="username" required autocomplete="off"></div>
+        <div class="input-group"><label>Password</label><input type="password" name="password" required></div>
+        <div class="input-group"><label>Email</label><input name="email" autocomplete="off"></div>
+        <div class="input-group"><label>Place</label><input name="place" autocomplete="off"></div>
+        <div class="input-group"><label>Phone</label><input name="phone" autocomplete="off"></div>
+
+        <button class="btn">Register</button>
+
+        <p class="register">
+            Already have an account?
+            <a href="/login/">Login</a>
+        </p>
+
+        <div id="msg"></div>
+
+    </form>
+</div>
+
+<script>
+document.getElementById("registerForm").addEventListener("submit", async(e)=>{
+    e.preventDefault();
+
+    let data = Object.fromEntries(new FormData(e.target).entries());
+
+    let res = await fetch("/api/register/", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify(data)
+    });
+
+    let result = await res.json();
+
+    if (result.status) {
+        document.getElementById("msg").innerHTML =
+            "<div class='success-popup animate-pop'>"+result.msg+"</div>";
+
+        setTimeout(()=> window.location.href="/login/", 1500);
+    }
+    else {
+        let errorText = result.msg || JSON.stringify(result.errors);
+
+        document.getElementById("msg").innerHTML =
+            "<div class='error-popup animate-shake'>"+ errorText +"</div>";
+    }
+
+});
+</script>
+
+</body>
+</html>
